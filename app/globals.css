@@ -1,26 +1,276 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* dark: utilities follow our own toggle, not the OS */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ============================================================
+   AFFECTIONED — LINK PAGE / TOKENS
+   Dark is the default. Light is pure white, never cream.
+   ============================================================ */
+@theme {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root,
+[data-theme="dark"] {
+  --bg: #0b0b0c;
+  --bg-soft: #131314;
+  --fg: #f3f1ec;
+  --muted: #9d9c96;
+  --line: rgba(243, 241, 236, 0.15);
+  --accent: #d8ff3e;
+  --rail-hi: #8f8d87;
+  --rail-mid: #4a4946;
+  --rail-lo: #232322;
+  --garment-shadow: 0 28px 34px rgba(0, 0, 0, 0.55);
+  /* separates black garments from a black page without drawing a visible line */
+  --garment-rim: 0 0 1.5px rgba(255, 255, 255, 0.26);
+  --sheet: #0b0b0c;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-soft: #f6f6f6;
+  --fg: #111112;
+  --muted: #6c6c68;
+  --line: rgba(17, 17, 18, 0.14);
+  --accent: #111112;
+  --rail-hi: #f2f0ed;
+  --rail-mid: #9a9893;
+  --rail-lo: #dedbd6;
+  --garment-shadow: 0 22px 26px rgba(17, 17, 18, 0.14);
+  --garment-rim: 0 0 0 rgba(0, 0, 0, 0);
+  --sheet: #ffffff;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] html,
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    transition: background-color 0.45s var(--ease-expo), color 0.45s var(--ease-expo);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .label-sm {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.82;
+    text-transform: uppercase;
+  }
+
+  /* ---------------- the rail ---------------- */
+  .rail {
+    position: relative;
+    height: 5px;
+    border-radius: 3px;
+    background: linear-gradient(
+      180deg,
+      var(--rail-hi) 0%,
+      var(--rail-mid) 45%,
+      var(--rail-lo) 100%
+    );
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.22),
+      0 10px 18px -10px rgba(0, 0, 0, 0.9);
+  }
+
+  [data-theme="light"] .rail {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.95),
+      0 8px 14px -10px rgba(17, 17, 18, 0.35);
+  }
+
+  /* ---------------- link rows ---------------- */
+  .link-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 17px 20px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    isolation: isolate;
+    transition: border-color 0.4s var(--ease-expo), color 0.4s var(--ease-expo),
+      transform 0.5s var(--ease-expo);
+  }
+
+  .link-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fg);
+    transform: translateY(101%);
+    transition: transform 0.62s var(--ease-expo);
+  }
+
+  /* first row is the order channel — filled by default */
+  .link-row--primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .link-row--primary::before {
+    background: var(--accent);
+  }
+
+  .link-row--primary:hover,
+  .link-row--primary:focus-visible {
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+
+  .link-row--primary::before {
+    background: var(--fg);
+  }
+
+  .link-row:hover,
+  .link-row:focus-visible {
+    color: var(--bg);
+    border-color: var(--fg);
+    transform: translateY(-1px);
+    outline: none;
+  }
+
+  .link-row:hover::before,
+  .link-row:focus-visible::before {
+    transform: translateY(0);
+  }
+
+  .link-row:hover .link-arrow,
+  .link-row:focus-visible .link-arrow {
+    transform: translate(2px, -2px);
+    opacity: 1;
+  }
+
+  .link-arrow {
+    transition: transform 0.5s var(--ease-expo), opacity 0.4s ease;
+    opacity: 0.55;
+  }
+
+  /* ---------------- theme toggle ---------------- */
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: border-color 0.35s ease, color 0.35s ease;
+  }
+
+  .toggle:hover {
+    border-color: var(--fg);
+  }
+}
+
+/* the theme toggle shows both labels; CSS picks one from html[data-theme] */
+[data-theme="dark"] .theme-when-light,
+[data-theme="light"] .theme-when-dark {
+  display: none;
+}
+
+/* horizontal scroller without a visible bar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  height: 0;
+}
+
+/* floor light: dark theme only */
+.wash {
+  display: none;
+}
+[data-theme="dark"] .wash {
+  display: block;
+}
+
+/* ------------------------------------------------------------
+   GRAIN — keeps the flat dark surface from reading like a template
+   ------------------------------------------------------------ */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme='light'] .grain {
+  opacity: 0;
+}
+[data-theme='dark'] .grain {
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
