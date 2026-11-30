@@ -1,8 +1,8 @@
 # AFFECTIONED — link page
 
 One screen: the whole store hanging on a rail, the wordmark, and five links
-(WhatsApp, TikTok, Instagram, Shopee, website). Dark by default, light mode is
-pure white. Fully static.
+(WhatsApp, TikTok, Instagram, Shopee, website). Light by default — pure white,
+never cream — with a dark option. Fully static.
 
 Next.js 16 (App Router) · TypeScript · Tailwind v4 · no UI library, no animation
 library — icons are inline SVG, motion is one hand-written rAF loop.
@@ -71,7 +71,9 @@ editing `lib/garments.ts` by hand.
 
 ## Theme
 
-- Dark is the default; light is `#ffffff` (no cream anywhere).
+- **Light is the default**: `#ffffff` (no cream anywhere). Dark is opt-in.
+- `:root` carries the light tokens and `[data-theme="dark"]` overrides them, so a
+  page with no attribute at all still renders light.
 - The choice is stored in `localStorage` (`aff-theme`) and applied by an inline
   script before paint, so there is no flash of the wrong theme.
 - The toggle holds no React state: both labels sit in the DOM and CSS picks one
