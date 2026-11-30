@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
+import { BASE_PATH } from "@/lib/base-path";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AFFECTIONED — Makassar Streetwear",
     description: "Independent streetwear from Makassar. Order via WhatsApp.",
-    images: ["/garments/i-dont-care-520.webp"],
+    images: [`${BASE_PATH}/garments/i-dont-care-520.webp`],
   },
 };
 

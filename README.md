@@ -13,12 +13,17 @@ library — icons are inline SVG, motion is one hand-written rAF loop.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3000/profile
 npm run build      # static output
 npm start
 ```
 
 Deploy to Vercel (or Netlify) as-is — no server code, no environment variables.
+
+The app lives under `basePath: "/profile"` (`lib/base-path.ts`): it is served at
+`affectioned.com/profile` via a rewrite in the storefront, so locally it runs at
+`http://localhost:3000/profile`. Paths to files in `public/` used in plain `<img>`
+or metadata must be prefixed with `BASE_PATH`.
 
 ---
 
