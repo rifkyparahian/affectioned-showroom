@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AFFECTIONED — Makassar Streetwear",
     description: "Independent streetwear from Makassar. Order via WhatsApp.",
-    images: [`${BASE_PATH}/garments/i-dont-care-520.webp`],
+    images: [`${BASE_PATH}/garments/i-dont-care-tee-520.webp`],
   },
 };
 
